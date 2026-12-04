@@ -1,0 +1,1 @@
+{ "extension": [".ts"], "include": ["src/**/*.ts"], "reporter": ["text", "json", "cobertura"], "all": true }

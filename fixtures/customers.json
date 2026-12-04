@@ -1,0 +1,4 @@
+[
+  { "id": 1, "name": "Jane Testcase", "email": "jane.testcase@example.com", "phone": "+1-202-555-0143", "ssn": "123-45-6789", "card": "4111 1111 1111 1111" },
+  { "id": 2, "name": "John Sample", "email": "john.sample@example.org", "phone": "+1-202-555-0178", "ssn": "987-65-4320", "card": "5500 0000 0000 0004" }
+]
