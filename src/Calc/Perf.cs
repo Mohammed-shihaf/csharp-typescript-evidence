@@ -17,7 +17,7 @@ public static class Perf
     // EVIDENCE PERF-2: string concatenation in a loop and O(n^2) Contains on a list.
     public static string JoinUnique(IEnumerable<int> values)
     {
-        var seen = new List<int>();
+        var seen = new List<int>(capacity: 16);
         string result = "";
         foreach (var v in values)
         {
