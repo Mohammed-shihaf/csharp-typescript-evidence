@@ -31,8 +31,8 @@ export function discountRate(item: LineItem, member: boolean, coupon?: string): 
   if (item.unitPrice > 500 && member) {
     rate += 0.03;
   }
-  if (rate > 0.25) {
-    rate = 0.25;
+  if (rate > 0.3) {
+    rate = 0.3;
   }
   return rate;
 }
