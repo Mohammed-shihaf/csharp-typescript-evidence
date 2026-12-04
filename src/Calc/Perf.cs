@@ -29,4 +29,21 @@ public static class Perf
         }
         return result.TrimEnd(',');
     }
+
+    // EVIDENCE PERF-6 (run 3): nested loop with List.Contains (O(n^3)).
+    public static List<string> CommonTags(IReadOnlyList<string> a, IReadOnlyList<string> b)
+    {
+        var output = new List<string>();
+        foreach (var x in a)
+        {
+            foreach (var y in b)
+            {
+                if (x == y && !output.Contains(x))
+                {
+                    output.Add(x);
+                }
+            }
+        }
+        return output;
+    }
 }
