@@ -15,7 +15,7 @@ export function matchIds(rawA: string, rawB: string): number[] {
   const hits: number[] = [];
   for (const a of JSON.parse(rawA) as number[]) {
     for (const b of JSON.parse(rawB) as number[]) {
-      if (a === b && hits.indexOf(a) === -1) {
+      if (a === b && !hits.includes(a)) {
         hits.push(a);
       }
     }
