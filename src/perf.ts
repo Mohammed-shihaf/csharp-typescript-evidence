@@ -22,3 +22,16 @@ export function matchIds(rawA: string, rawB: string): number[] {
   }
   return hits;
 }
+
+// EVIDENCE PERF-6 (run 3): nested loop with array includes (O(n^3)).
+export function commonTags(a: string[], b: string[]): string[] {
+  const out: string[] = [];
+  for (const x of a) {
+    for (const y of b) {
+      if (x === y && !out.includes(x)) {
+        out.push(x);
+      }
+    }
+  }
+  return out;
+}

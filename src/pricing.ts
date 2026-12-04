@@ -46,9 +46,9 @@ export function orderTotal(items: LineItem[], member: boolean): number {
   return withSpan("pricing.orderTotal", () => items.reduce((sum, i) => sum + lineTotal(i, member), 0));
 }
 
-// EVIDENCE LINT-1: loose equality and an explicit any.
-export function isFree(value: any): boolean {
-  return value == 0;
+// Run 3: LINT-1 fixed (strict equality, typed parameter).
+export function isFree(value: number): boolean {
+  return value === 0;
 }
 
 export function loyaltyPoints(total: number, member: boolean): number {

@@ -16,7 +16,12 @@ describe("discountRate", () => {
     assert.equal(discountRate({ ...book, category: "food", qty: 12 }, false), 0.1);
     assert.equal(discountRate({ ...book, category: "food", qty: 1 }, false), 0.02);
   });
-  // electronics + TECH coupon branch intentionally untested (EVIDENCE COV-1)
+  // Run 3: COV-1 closed - electronics + TECH coupon branch is now tested.
+  it("gives electronics a coupon discount", () => {
+    const tv: LineItem = { sku: "E1", qty: 1, unitPrice: 100, category: "electronics" };
+    assert.equal(discountRate(tv, false, "TECH10"), 0.15);
+    assert.equal(discountRate(tv, false), 0.01);
+  });
 });
 
 describe("lineTotal properties", () => {
