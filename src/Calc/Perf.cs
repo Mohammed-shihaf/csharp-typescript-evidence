@@ -3,6 +3,7 @@ namespace Calc;
 public static class Perf
 {
     // EVIDENCE PERF-1: synchronous file I/O inside a loop.
+    // EVIDENCE CHURN-1: this performance module is changed in several commits.
     public static List<string> LoadAll(IEnumerable<string> paths)
     {
         var output = new List<string>();
