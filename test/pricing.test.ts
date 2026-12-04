@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fc from "fast-check";
-import { discountRate, lineTotal, isFree, type LineItem } from "../src/pricing";
+import { discountRate, lineTotal, isFree, loyaltyPoints, type LineItem } from "../src/pricing";
 
 const book: LineItem = { sku: "B1", qty: 2, unitPrice: 20, category: "books" };
 
@@ -39,5 +39,11 @@ describe("isFree", () => {
   it("treats zero as free", () => {
     assert.equal(isFree(0), true);
     assert.equal(isFree(5), false);
+  });
+});
+
+describe("loyaltyPoints", () => {
+  it("doubles points for members", () => {
+    assert.equal(loyaltyPoints(100, true), 20);
   });
 });
