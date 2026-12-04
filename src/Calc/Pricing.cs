@@ -42,9 +42,9 @@ public static class Pricing
         {
             rate += 0.03m;
         }
-        if (rate > 0.25m)
+        if (rate > 0.30m)
         {
-            rate = 0.25m;
+            rate = 0.30m;
         }
         return rate;
     }
