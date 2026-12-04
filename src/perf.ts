@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
 // EVIDENCE PERF-1: synchronous file I/O inside a loop (N reads per call).
+// EVIDENCE CHURN-1: this performance module is changed in several commits.
 export function loadAll(paths: string[]): string[] {
   const out: string[] = [];
   for (const p of paths) {
